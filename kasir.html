@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMKES</title>
+    <link rel="stylesheet" href="index.css" />
+</head>
+
+<body>
+    <div class="sidebar">
+        <h2>SIMKES</h2>
+        <a href="index.html">Dashboard</a>
+        <a href="pendaftaran.html">Pendaftaran</a>
+        <a href="poli.html">Pemeriksaan Poli</a>
+        <a href="farmasi.html">Farmasi</a>
+        <a class="active" href="kasir.html">Kasir</a>
+        <a href="Radiologi.html">Radiologi</a>
+        <a href="Laboratorium.html">Laboratorium</a>
+        <a href="login.html">Logout</a>
+    </div>
+    <div class="main">
+
+        <div class="card">
+            <h2>Pembayaran</h2>
+            <input id="namaPasien" placeholder="Nama Pasien">
+            <input id="total" placeholder="Total">
+            <button id="submit" onclick="bayarPasien()">Bayar</button>
+        </div>
+
+        <div class="card">
+            <h2>Riwayat Transaksi</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Pasien</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelTransaksi"> </tbody>
+            </table>
+        </div>
+        <script>
+
+        let transaksi = [];
+        let indexUpdate = -1;
+
+        function bayarPasien() {
+
+            let nama = document.getElementById("namaPasien").value.trim();
+            let total = document.getElementById("total").value;
+
+            if (nama , total) {
+
+    
+                if (indexUpdate !== -1) {
+
+                    transaksi[indexUpdate] = {
+                        nama,
+                        total,
+                        status: "Lunas"
+                    };
+
+                    document.getElementById("submit").innerText = "Bayar";
+                    indexUpdate = -1;
+
+                    alert("Data transaksi berhasil diupdate!");
+
+                } else {
+                    transaksi.push({
+                        nama,
+                        total,
+                        status: "Lunas"
+                    });
+
+                    alert("Pembayaran berhasil disimpan!");
+                }
+
+                renderTable();
+
+                document.getElementById("namaPasien").value = "";
+                document.getElementById("total").value = "";
+
+            } else {
+                alert("Semua data harus diisi!");
+            }
+        }
+
+        function renderTable() {
+
+            let html = "";
+
+            transaksi.forEach((item, index) => {
+
+                html += `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${item.nama}</td>
+                    <td>Rp ${item.total}</td>
+                    <td>${item.status}</td>
+                    <td>
+                        <button onclick="updateTransaksi(${index})">Update</button>
+                        <button onclick="deleteTransaksi(${index})">Delete</button>
+                    </td>
+                </tr>
+                `;
+            });
+
+            document.getElementById("tabelTransaksi").innerHTML = html;
+        }
+
+        function deleteTransaksi(index) {
+
+            let konfirmasi = confirm(
+                `Yakin ingin menghapus transaksi ${transaksi[index].nama}?`
+            );
+
+            if (konfirmasi) {
+
+                transaksi.splice(index, 1);
+
+                renderTable();
+
+                alert("Data berhasil dihapus!");
+            }
+        }
+
+        function updateTransaksi(index) {
+
+            document.getElementById("namaPasien").value =
+                transaksi[index].nama;
+
+            document.getElementById("total").value =
+                transaksi[index].total;
+
+            document.getElementById("submit").innerText = "Update";
+
+            indexUpdate = index;
+        }
+
+        renderTable();
+
+    </script>
+
+    </div>
+</body>
+
+</html>
