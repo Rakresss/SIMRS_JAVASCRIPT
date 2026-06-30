@@ -71,8 +71,12 @@
         </div>
         <script>
 
-        let radiologi = [];
+        let radiologi = JSON.parse(localStorage.getItem("radiologi")) || [];
         let indexUpdate = -1;
+
+        function simpanLocal(){
+            localStorage.setItem("radiologi", JSON.stringify(radiologi));
+}
 
         function simpanRadiologi() {
 
@@ -90,6 +94,8 @@
                         hasil
                     };
 
+                    simpanLocal();
+
                     document.getElementById("submit").innerText =
                         "Simpan Hasil";
 
@@ -105,6 +111,8 @@
                         pemeriksaan,
                         hasil
                     });
+
+                    simpanLocal();
 
                     alert("Data radiologi berhasil disimpan!");
                 }
@@ -158,6 +166,7 @@
 
                 radiologi.splice(index, 1);
 
+                simpanLocal();
                 renderTable();
 
                 alert("Data berhasil dihapus!");

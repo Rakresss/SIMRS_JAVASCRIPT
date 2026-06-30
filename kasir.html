@@ -45,15 +45,19 @@
         </div>
         <script>
 
-        let transaksi = [];
+        let transaksi = JSON.parse(localStorage.getItem("transaksi")) || [];
         let indexUpdate = -1;
+
+        function simpanLocal(){
+            localStorage.setItem("transaksi", JSON.stringify(transaksi));
+}
 
         function bayarPasien() {
 
             let nama = document.getElementById("namaPasien").value.trim();
             let total = document.getElementById("total").value;
 
-            if (nama , total) {
+            if (nama && total) {
 
     
                 if (indexUpdate !== -1) {
@@ -63,7 +67,8 @@
                         total,
                         status: "Lunas"
                     };
-
+                    
+                    simpanLocal();
                     document.getElementById("submit").innerText = "Bayar";
                     indexUpdate = -1;
 
@@ -75,6 +80,8 @@
                         total,
                         status: "Lunas"
                     });
+
+                    simpanLocal();
 
                     alert("Pembayaran berhasil disimpan!");
                 }
@@ -122,6 +129,7 @@
 
                 transaksi.splice(index, 1);
 
+                simpanLocal();
                 renderTable();
 
                 alert("Data berhasil dihapus!");
